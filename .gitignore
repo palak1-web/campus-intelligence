@@ -1,0 +1,9 @@
+# Ignore API keys and secrets
+.env
+*.env
+.env.local
+
+# Ignore heavy folders
+node_modules/
+.next/
+dist/
