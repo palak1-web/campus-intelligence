@@ -5,37 +5,42 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Root route to avoid "Cannot GET /" error on browser
+app.get('/', (req, res) => {
+    res.send('🎉 Campus Intelligence Backend is running smoothly!');
+});
+
 // Main router logic handling button clicks from frontend dashboard
 app.post('/api/chat', (req, res) => {
     const { message } = req.body;
     console.log(`📩 Received query from dashboard: "${message}"`);
     const lowerMessage = (message || "").toLowerCase();
-    
+
     // Immediate clean UI data streams
     if (lowerMessage.includes('menu') || lowerMessage.includes('cafeteria')) {
-        return res.json({ 
-            reply: "🍔 Today's Cafeteria Menu:\n• Breakfast: Aloo Paratha & Curd\n• Lunch: Veg Thali, Dal Fry, Jeera Rice\n• Snacks: Samosa & Masala Chai\n• Dinner: Paneer Butter Masala with Roti." 
-        });
-    } 
-    
-    if (lowerMessage.includes('book') || lowerMessage.includes('c++') || lowerMessage.includes('library')) {
-        return res.json({ 
-            reply: "📚 Library Database Status:\n'Introduction to C++ by E. Balagurusamy' is AVAILABLE (3 copies remaining in Section-B)." 
+        return res.json({
+            reply: "🍔 Today's Cafeteria Menu:\nBreakfast: Aloo Paratha"
         });
     }
 
-    if (lowerMessage.includes('event') || lowerMessage.includes('hackathon') || lowerMessage.includes('fest')) {
-        return res.json({ 
-            reply: "📅 Upcoming Campus Events:\n• Smart India Hackathon internal rounds - June 20th\n• Annual Cultural Fest 'Cognizance' registrations opening next week!" 
+    if (lowerMessage.includes('book') || lowerMessage.includes('c++')) {
+        return res.json({
+            reply: "📚 Library Database Status:\nIntroduction to C++ by E. Balagurusamy"
         });
     }
 
-    return res.json({ reply: "🔄 Connection stable. Choose an option from the sidebar to fetch records." });
+    if (lowerMessage.includes('event') || lowerMessage.includes('hackathon')) {
+        return res.json({
+            reply: "📅 Upcoming Campus Events:\nSmart India Hackathon internal round"
+        });
+    }
+
+    return res.json({ reply: "🛰️ Connection stable. Choose an option from the sidebar." });
 });
 
-// CRITICAL: This keeps the server running indefinitely waiting for frontend connections
+// CRITICAL: This keeps the server running indefinitely waiting for frontend requests
 const PORT = 5001;
 app.listen(PORT, () => {
     console.log(`🚀 Unified Campus Router active on http://localhost:${PORT}`);
-    console.log(`📌 Awaiting queries from frontend... (Do NOT close this terminal)`);
+    console.log('🌸 Awaiting queries from frontend... (Do NOT close this terminal)');
 });
